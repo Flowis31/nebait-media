@@ -1807,3 +1807,60 @@ function usbPlugSVG(id, col = '#f4f6f8') {
     <rect x="64" y="22" width="150" height="76" rx="22" fill="url(#up${id})" stroke="${PIK}" stroke-width="10"/>
     <path d="M86 40 L180 38" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>`);
 }
+
+// ---------- added 03.12.2026 (ролик 040 «Миф №2: быстрая зарядка») ----------
+// fire hose lying horizontally, brass nozzle to the RIGHT, viewBox 0 0 620 220 (nozzle tip at 600,110). Rig: .fhjet (water jet past the
+// tip, sx 0..1 origin 600 110, o), .fhbody (hose, sy pulse for pressure, origin 300 110), .fhgauge (needle, r origin 150 46)
+function fireHoseSVG(id, col = '#d8372f') {
+  return psv('0 0 620 220', `<defs>${lg('fh' + id, '#ff8a7a', col)}${lg('fn' + id, '#fff1b0', '#c99a2e')}${lg('fj' + id, '#e8fbff', '#5fc8ff', false)}</defs>
+    <g class="fhjet" style="transform-origin:600px 110px"><path d="M600 92 L980 60 Q1010 110 980 160 L600 128 Z" fill="url(#fj${id})" stroke="${PIK}" stroke-width="8" stroke-linejoin="round" opacity=".95"/>
+      <path d="M640 104 L940 84" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><circle cx="990" cy="80" r="14" fill="#bfefff" stroke="${PIK}" stroke-width="5"/><circle cx="1010" cy="140" r="10" fill="#bfefff" stroke="${PIK}" stroke-width="5"/></g>
+    <g class="fhbody" style="transform-origin:300px 110px">
+      <path d="M-40 150 Q60 70 160 110 T400 110" fill="none" stroke="${PIK}" stroke-width="74" stroke-linecap="round"/>
+      <path d="M-40 150 Q60 70 160 110 T400 110" fill="none" stroke="url(#fh${id})" stroke-width="56" stroke-linecap="round"/>
+      <path d="M-30 128 Q60 64 160 96 T392 94" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+      ${[40, 120, 200, 280, 360].map(x => `<path d="M${x} 82 L${x + 6} 140" stroke="${PIK}" stroke-width="5" opacity=".35"/>`).join('')}</g>
+    <rect x="380" y="70" width="70" height="80" rx="12" fill="url(#fn${id})" stroke="${PIK}" stroke-width="9"/>
+    <path d="M446 76 L590 96 Q604 110 590 124 L446 144 Z" fill="url(#fn${id})" stroke="${PIK}" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="586" y="92" width="18" height="36" rx="6" fill="#8a6a1e" stroke="${PIK}" stroke-width="6"/>
+    <path d="M456 88 L580 102" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <path d="M150 74 L150 40" stroke="${PIK}" stroke-width="12"/><circle cx="150" cy="46" r="34" fill="#f4f6f8" stroke="${PIK}" stroke-width="8"/>
+    <path d="M126 58 A28 28 0 0 1 174 58" fill="none" stroke="#ff3b5c" stroke-width="7"/>
+    <g class="fhgauge" style="transform-origin:150px 46px"><path d="M150 46 L130 30" stroke="${PIK}" stroke-width="6" stroke-linecap="round"/></g><circle cx="150" cy="46" r="6" fill="${PIK}"/>`);
+}
+// water tap on a pipe, viewBox 0 0 360 320: pipe enters from the LEFT at y 150, tap body centre (180,150), handwheel on top (180,58),
+// spout opening at (262,214). Rig: .vwheel (r origin 180 58: turn it to close), .vstream (falling stream from the spout, sx = thickness,
+// origin 262 214, o), .vdrip (single drop under the spout, o / y)
+function valveSVG(id, col = '#ff3b5c') {
+  let spokes = ''; for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5; spokes += `<path d="M180 58 L${(180 + 52 * Math.cos(a)).toFixed(1)} ${(58 + 52 * Math.sin(a)).toFixed(1)}" stroke="${PIK}" stroke-width="16" stroke-linecap="round"/><path d="M180 58 L${(180 + 52 * Math.cos(a)).toFixed(1)} ${(58 + 52 * Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`; }
+  return psv('0 0 360 320', `<defs>${lg('vb' + id, '#f2f6fa', '#8a96a3')}${lg('vs' + id, '#e8fbff', '#5fc8ff', false)}${lg('vw' + id, '#ffb0b8', col)}</defs>
+    <g class="vstream" style="transform-origin:262px 214px"><rect x="240" y="210" width="44" height="420" rx="20" fill="url(#vs${id})" stroke="${PIK}" stroke-width="7"/><path d="M252 230 L252 600" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/></g>
+    <g class="vdrip"><path d="M262 226 Q248 248 262 258 Q276 248 262 226 Z" fill="#bfefff" stroke="${PIK}" stroke-width="5"/></g>
+    <rect x="-60" y="122" width="200" height="56" rx="10" fill="url(#vb${id})" stroke="${PIK}" stroke-width="10"/>
+    <rect x="70" y="112" width="30" height="76" rx="8" fill="#c9d2dc" stroke="${PIK}" stroke-width="8"/>
+    <path d="M130 110 Q130 96 150 96 L210 96 Q230 96 230 110 L230 150 L262 150 Q286 150 286 176 L286 206 L238 206 L238 196 Q238 190 230 190 L150 190 Q130 190 130 176 Z" fill="url(#vb${id})" stroke="${PIK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M146 112 L214 112" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <rect x="166" y="62" width="28" height="40" fill="#9aa6b2" stroke="${PIK}" stroke-width="8"/>
+    <g class="vwheel" style="transform-origin:180px 58px"><circle cx="180" cy="58" r="56" fill="none" stroke="${PIK}" stroke-width="22"/><circle cx="180" cy="58" r="56" fill="none" stroke="url(#vw${id})" stroke-width="11"/>${spokes}<circle cx="180" cy="58" r="16" fill="url(#vw${id})" stroke="${PIK}" stroke-width="7"/><circle cx="174" cy="12" r="6" fill="#fff" opacity=".7"/></g>`);
+}
+// wireless charging pad (3/4 view puck), viewBox 0 0 400 170: top face ellipse centre (200,70). Rig: .wpring (glowing coil ring, o / s),
+// .wpled (status LED, o), .wpwave (charging arcs above the pad, o / y)
+function wirelessPadSVG(id, col = '#2f3a52') {
+  return psv('0 0 400 170', `<defs>${lg('wp' + id, '#5a6884', col)}${rg('wt' + id, '#4a5878', '#1c2333', '50%', '35%')}</defs>
+    <ellipse cx="200" cy="150" rx="190" ry="20" fill="#000" opacity=".28"/>
+    <path d="M14 70 L14 104 Q14 146 200 146 Q386 146 386 104 L386 70 Z" fill="url(#wp${id})" stroke="${PIK}" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="70" rx="186" ry="58" fill="url(#wt${id})" stroke="${PIK}" stroke-width="10"/>
+    <g class="wpring" style="transform-origin:200px 70px"><ellipse cx="200" cy="70" rx="110" ry="32" fill="none" stroke="#5fe0ff" stroke-width="9" opacity=".9"/><ellipse cx="200" cy="70" rx="72" ry="20" fill="none" stroke="#5fe0ff" stroke-width="6" opacity=".6"/></g>
+    <circle class="wpled" cx="200" cy="124" r="7" fill="#7dff8a" stroke="${PIK}" stroke-width="4"/>
+    <path d="M60 52 Q200 10 340 52" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".25"/>
+    <g class="wpwave">${[0, 1, 2].map(k => `<path d="M${150 - k * 30} ${10 - k * 26} Q200 ${-14 - k * 30} ${250 + k * 30} ${10 - k * 26}" fill="none" stroke="#5fe0ff" stroke-width="8" stroke-linecap="round" opacity="${0.9 - k * 0.25}"/>`).join('')}</g>`);
+}
+// boxing glove (side view, fist to the RIGHT), viewBox 0 0 280 240. Rig: none (tween the whole box); col = leather colour
+function boxingGloveSVG(id, col = '#ff3b5c') {
+  return psv('0 0 280 240', `<defs>${rg('bg' + id, '#ffb0b8', col, '40%', '30%')}</defs>
+    <rect x="10" y="120" width="96" height="100" rx="18" fill="#f4f6f8" stroke="${PIK}" stroke-width="9"/>
+    <path d="M24 150 L92 150 M24 180 L92 180" stroke="${PIK}" stroke-width="5" opacity=".4"/>
+    <path d="M70 120 Q60 30 160 22 Q262 16 268 110 Q272 190 190 214 Q120 232 92 196 Q70 170 70 120 Z" fill="url(#bg${id})" stroke="${PIK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M110 120 Q104 80 150 76 Q186 76 190 112 Q192 146 150 150" fill="none" stroke="${PIK}" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+    <path d="M120 44 Q190 30 236 70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/>`);
+}
