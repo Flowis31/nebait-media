@@ -1864,3 +1864,70 @@ function boxingGloveSVG(id, col = '#ff3b5c') {
     <path d="M110 120 Q104 80 150 76 Q186 76 190 112 Q192 146 150 150" fill="none" stroke="${PIK}" stroke-width="8" stroke-linecap="round" opacity=".55"/>
     <path d="M120 44 Q190 30 236 70" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/>`);
 }
+
+// ---------- added 04.12.2026 (ролик 041 «Флешку выдёргивают без «извлечь»») ----------
+// USB flash drive lying horizontally, USB-A plug to the LEFT (tip at x 0), viewBox 0 0 560 220 (body 120..540 x 30..190, plug 0..130 x 62..158).
+// Rig: .fdEye (sy blink, origin 330 92), .fdPup (x/y), .fdBrow (y/r), .fdMouth (sy 0..1 open, origin 330 140), .fdSmile (sy:-1 frown),
+// .fled (activity LED, o), .fdSweat (drop, o/y), .fdBody (whole stick incl. face, fill-box). face=false for a plain product stick.
+function flashDriveSVG(id, face = true, col = '#ff8a3d') {
+  const f = face ? `<g class="fdBrow" style="transform-origin:330px 60px"><path d="M268 60 Q290 48 310 58 M350 58 Q370 48 392 60" fill="none" stroke="${PIK}" stroke-width="9" stroke-linecap="round"/></g>
+    <g class="fdEye" style="transform-origin:330px 92px"><ellipse cx="290" cy="94" rx="24" ry="27" fill="#fff" stroke="${PIK}" stroke-width="7"/><ellipse cx="370" cy="94" rx="24" ry="27" fill="#fff" stroke="${PIK}" stroke-width="7"/>
+      <g class="fdPup"><circle cx="294" cy="98" r="11" fill="${PIK}"/><circle cx="374" cy="98" r="11" fill="${PIK}"/><circle cx="298" cy="93" r="4" fill="#fff"/><circle cx="378" cy="93" r="4" fill="#fff"/></g></g>
+    <g class="fdMouth" style="transform-origin:330px 140px;transform:scaleY(.15)"><path d="M300 132 Q330 170 360 132 Z" fill="#5a1020" stroke="${PIK}" stroke-width="7" stroke-linejoin="round"/><path d="M314 148 Q330 160 346 148" fill="#ff7a90"/></g>
+    <g class="fdSmile" style="transform-origin:330px 134px"><path d="M302 132 Q330 150 358 132" fill="none" stroke="${PIK}" stroke-width="8" stroke-linecap="round"/></g>
+    <circle cx="258" cy="128" r="12" fill="#ff7a6a" opacity=".45"/><circle cx="402" cy="128" r="12" fill="#ff7a6a" opacity=".45"/>
+    <g class="fdSweat" style="opacity:0"><path d="M420 40 Q434 62 434 70 Q434 84 420 84 Q406 84 406 70 Q406 62 420 40 Z" fill="#8fe0ff" stroke="${PIK}" stroke-width="5"/></g>` : `<rect x="250" y="80" width="150" height="56" rx="12" fill="rgba(255,255,255,.25)"/>`;
+  return psv('0 0 560 220', `<defs>${lg('fdb' + id, '#ffd0a0', col)}${lg('fdm' + id, '#f4f7fa', '#9aa6b3')}</defs>
+    <g class="fdBody" style="transform-box:fill-box;transform-origin:50% 50%">
+    <rect x="4" y="62" width="140" height="96" rx="8" fill="url(#fdm${id})" stroke="${PIK}" stroke-width="9"/>
+    <rect x="34" y="84" width="26" height="20" rx="3" fill="#3a4250"/><rect x="84" y="84" width="26" height="20" rx="3" fill="#3a4250"/>
+    <path d="M18 74 L120 74" stroke="#fff" stroke-width="6" opacity=".8" stroke-linecap="round"/>
+    <rect x="120" y="30" width="420" height="160" rx="42" fill="url(#fdb${id})" stroke="${PIK}" stroke-width="11"/>
+    <path d="M150 52 L480 52" stroke="#fff" stroke-width="10" opacity=".45" stroke-linecap="round"/>
+    <path d="M140 170 Q330 186 520 170" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="505" cy="110" r="16" fill="none" stroke="${PIK}" stroke-width="8"/>
+    <circle class="fled" cx="470" cy="150" r="11" fill="#7dff9a" stroke="${PIK}" stroke-width="5" style="opacity:0"/>
+    ${f}</g>`);
+}
+// jeans pocket, front view, two layers so things can drop INTO it: part 'back' (dark inside) and part 'front' (denim face with the
+// curved opening at the top, rivets, stitching). viewBox 0 0 420 440 (opening y 70..130, bottom tip y 420). Things inside sit at y 90..300.
+// Rig (front): .pkflap (front face, sy/r small wobble, origin 210 120), .pktear (rip at the bottom, o), .pkmoth (moth flying out, o/x/y)
+function pocketSVG(id, part = 'back', col = '#3f6fd8') {
+  if (part === 'back') return psv('0 0 420 440', `<path d="M20 70 Q210 40 400 70 L380 330 Q210 450 40 330 Z" fill="#0f1c3a" stroke="${PIK}" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M40 90 Q210 66 380 90" fill="none" stroke="#24345c" stroke-width="20"/>`);
+  return psv('0 0 420 440', `<defs>${lg('pk' + id, '#7fa6ff', col)}<pattern id="pkt${id}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="14" height="14" fill="none"/><path d="M0 7 L14 7" stroke="#fff" stroke-width="2" opacity=".12"/></pattern></defs>
+    <g class="pkflap" style="transform-origin:210px 120px">
+    <path d="M20 70 Q110 150 210 128 Q310 150 400 70 L380 330 Q210 450 40 330 Z" fill="url(#pk${id})" stroke="${PIK}" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M20 70 Q110 150 210 128 Q310 150 400 70 L380 330 Q210 450 40 330 Z" fill="url(#pkt${id})"/>
+    <path d="M44 104 Q120 166 210 146 Q300 166 376 104 M60 318 Q210 420 360 318" fill="none" stroke="#ffcf7a" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+    <circle cx="40" cy="96" r="13" fill="#e8b45a" stroke="${PIK}" stroke-width="6"/><circle cx="380" cy="96" r="13" fill="#e8b45a" stroke="${PIK}" stroke-width="6"/>
+    <path d="M70 180 Q90 260 80 300" fill="none" stroke="#fff" stroke-width="10" opacity=".25" stroke-linecap="round"/>
+    <g class="pktear" style="opacity:0"><path d="M150 372 L180 340 L200 380 L226 336 L250 384 L270 352 L280 372 Q210 420 150 372 Z" fill="#0f1c3a" stroke="${PIK}" stroke-width="7" stroke-linejoin="round"/></g>
+    </g>
+    <g class="pkmoth" style="opacity:0"><path d="M210 90 Q170 40 150 80 Q170 110 210 96 Q250 110 270 80 Q250 40 210 90 Z" fill="#d8cdb8" stroke="${PIK}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="210" cy="94" rx="8" ry="18" fill="#8a7a62" stroke="${PIK}" stroke-width="5"/></g>`);
+}
+// big arcade push button on a base, viewBox 0 0 420 300 (cap top ~ y 60, base y 170..280). Rig: .bbcap (press with y 0 -> 34), .bbglow (o).
+function bigButtonSVG(id, col = '#ff3b5c', label = '') {
+  return psv('0 0 420 300', `<defs>${lg('bb' + id, '#ff9aa8', col)}${lg('bbb' + id, '#4a5266', '#1e2330')}${rg('bbg' + id, 'rgba(255,120,140,.7)', 'rgba(255,59,92,0)', '50%', '50%')}</defs>
+    <circle class="bbglow" cx="210" cy="140" r="200" fill="url(#bbg${id})" style="opacity:0"/>
+    <ellipse cx="210" cy="232" rx="190" ry="56" fill="url(#bbb${id})" stroke="${PIK}" stroke-width="11"/><rect x="20" y="180" width="380" height="52" fill="url(#bbb${id})"/><path d="M20 180 L20 232 M400 180 L400 232" stroke="${PIK}" stroke-width="11"/>
+    <ellipse cx="210" cy="180" rx="190" ry="56" fill="#323a4c" stroke="${PIK}" stroke-width="11"/>
+    <g class="bbcap"><path d="M70 170 L70 110 Q210 60 350 110 L350 170 Q210 220 70 170 Z" fill="${col}" stroke="${PIK}" stroke-width="11" stroke-linejoin="round"/>
+      <ellipse cx="210" cy="110" rx="140" ry="44" fill="url(#bb${id})" stroke="${PIK}" stroke-width="11"/>
+      <path d="M120 96 Q170 78 230 80" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+      ${label ? `<text x="210" y="122" text-anchor="middle" style="font:900 40px Unb" fill="#fff" stroke="${PIK}" stroke-width="7" paint-order="stroke">${label}</text>` : ''}</g>`);
+}
+// glass cloche (dome) on a round wooden plate, viewBox 0 0 420 440 (plate y 360..420, inside y 120..350). Rig: .dmglass (lift with y), .dmshine (o)
+function clocheSVG(id) {
+  return psv('0 0 420 440', `<defs>${lg('dmw' + id, '#d9a06a', '#8a5a32')}</defs>
+    <ellipse cx="210" cy="396" rx="196" ry="34" fill="url(#dmw${id})" stroke="${PIK}" stroke-width="10"/><rect x="14" y="368" width="392" height="28" fill="url(#dmw${id})"/><ellipse cx="210" cy="370" rx="196" ry="34" fill="#e8b47a" stroke="${PIK}" stroke-width="10"/>
+    <g class="dmglass"><path d="M40 370 L40 220 Q40 70 210 66 Q380 70 380 220 L380 370 Z" fill="rgba(200,240,255,.16)" stroke="${PIK}" stroke-width="10"/>
+      <ellipse cx="210" cy="370" rx="170" ry="26" fill="none" stroke="rgba(200,240,255,.6)" stroke-width="6"/>
+      <circle cx="210" cy="56" r="22" fill="#d9e4ee" stroke="${PIK}" stroke-width="8"/>
+      <g class="dmshine"><path d="M84 300 L84 210 Q86 130 150 104" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55"/><path d="M118 300 L118 250" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".4"/></g></g>`);
+}
+// mouse pointer arrow, viewBox 0 0 100 140 (tip at 6,6). Rig: .cuclick (click ring at the tip, s/o)
+function cursorSVG(id) {
+  return psv('0 0 100 140', `<circle class="cuclick" cx="6" cy="6" r="34" fill="none" stroke="#fff" stroke-width="7" style="opacity:0"/>
+    <path d="M6 6 L6 112 L32 88 L50 130 L70 121 L52 80 L88 80 Z" fill="#fff" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/>`);
+}
