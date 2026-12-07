@@ -1931,3 +1931,28 @@ function cursorSVG(id) {
   return psv('0 0 100 140', `<circle class="cuclick" cx="6" cy="6" r="34" fill="none" stroke="#fff" stroke-width="7" style="opacity:0"/>
     <path d="M6 6 L6 112 L32 88 L50 130 L70 121 L52 80 L88 80 Z" fill="#fff" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/>`);
 }
+// ---------- added 07.12.2026 (ролик 042 «Пароль, часть 2») ----------
+// classical university building, viewBox 0 0 900 720: pediment, 6 columns, 3 floors x 6 windows in the wings and the middle.
+// Rig: .uwin{k} (k = 0..17, window glow rect, o / fill), .uflag (flag, sx wave, origin 450 30), .udoor (door, o). col = wall colour
+function universitySVG(id, col = '#e9dcc0') {
+  let win = '', k = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {
+    const x = c < 3 ? 70 + c * 70 : 630 + (c - 3) * 70, y = 300 + r * 120;
+    win += `<rect x="${x}" y="${y}" width="46" height="74" rx="8" fill="#1d3b5a" stroke="${PIK}" stroke-width="6"/>
+      <rect class="uwin uwin${k}" x="${x + 5}" y="${y + 5}" width="36" height="64" rx="5" fill="#ffd34d" opacity="0"/>
+      <path d="M${x + 23} ${y} L${x + 23} ${y + 74}" stroke="${PIK}" stroke-width="4"/>`; k++;
+  }
+  let cols = ''; for (let c = 0; c < 6; c++) { const x = 300 + c * 62; cols += `<rect x="${x}" y="300" width="36" height="330" fill="url(#uc${id})" stroke="${PIK}" stroke-width="6"/><rect x="${x - 6}" y="290" width="48" height="16" fill="${col}" stroke="${PIK}" stroke-width="5"/>`; }
+  return psv('0 0 900 720', `<defs>${lg('uw' + id, '#fff6e0', col)}${lg('uc' + id, '#ffffff', '#cfc2a4', false)}${lg('ur' + id, '#c8584a', '#8a2f26')}</defs>
+    <rect x="30" y="250" width="840" height="420" rx="10" fill="url(#uw${id})" stroke="${PIK}" stroke-width="10"/>
+    <path d="M40 262 L860 262" stroke="#fff" stroke-width="8" opacity=".6"/>
+    ${win}
+    <path d="M270 250 L450 110 L630 250 Z" fill="url(#ur${id})" stroke="${PIK}" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="450" cy="200" r="30" fill="#fff6e0" stroke="${PIK}" stroke-width="7"/><path d="M450 182 L450 200 L464 208" stroke="${PIK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="270" y="250" width="360" height="40" fill="${col}" stroke="${PIK}" stroke-width="8"/>
+    ${cols}
+    <rect class="udoor" x="415" y="500" width="70" height="130" rx="30" fill="#5a3a24" stroke="${PIK}" stroke-width="7"/>
+    <path d="M10 670 L890 670 L870 700 L30 700 Z" fill="#b9ab8a" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M450 110 L450 20" stroke="${PIK}" stroke-width="8"/>
+    <g class="uflag" style="transform-origin:450px 30px"><path d="M454 24 L540 34 L530 58 L454 64 Z" fill="#ff5fb0" stroke="${PIK}" stroke-width="6" stroke-linejoin="round"/></g>`);
+}
