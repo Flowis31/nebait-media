@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>short</title>
+<style>
+@font-face{font-family:Unb;src:url(fonts/Unb.ttf);font-weight:200 900}
+@font-face{font-family:PF;src:url(fonts/PF.ttf);font-weight:400 900;font-style:normal}
+@font-face{font-family:PF;src:url(fonts/PFi.ttf);font-weight:400 900;font-style:italic}
+@font-face{font-family:JB;src:url(fonts/JB.ttf);font-weight:100 800}
+@font-face{font-family:Mont;src:url(fonts/Mont.ttf);font-weight:100 900}
+:root{--ink:#0a130d;--bg:#0c2118;--acc:#ff7ad0;--accd:#d84aa8;--paper:#f4ecd9;--red:#ff3b5c;--cy:#5fe0ff;--yl:#ffe14d;--gr:#7dff8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Mont;color:var(--paper)}
+/* world: a night office with a city behind the glass */
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#081a12 0%,#10291e 60%,#0c2118 100%)}
+#far{position:absolute;left:-700px;top:0;width:3400px;height:1300px;will-change:transform}
+#mid{position:absolute;left:-700px;top:0;width:3400px;height:1380px;will-change:transform}
+#floor{position:absolute;left:0;top:1300px;width:1080px;height:620px;background:linear-gradient(180deg,#24463a 0%,#173329 30%,#0c2118 100%)}
+#tiles{position:absolute;left:-700px;top:1300px;width:3400px;height:620px;will-change:transform;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 196px,rgba(0,0,0,.28) 196px 202px)}
+#motes{position:absolute;inset:0}
+.mote{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(255,190,230,.5);will-change:transform}
+.blob{position:absolute;width:1240px;height:1240px;border-radius:50%;will-change:transform}
+#blob1{left:-500px;top:-120px;background:radial-gradient(closest-side,rgba(255,122,208,.13) 0%,rgba(255,122,208,.05) 45%,rgba(255,122,208,0) 100%)}
+#blob2{left:320px;top:860px;background:radial-gradient(closest-side,rgba(125,255,138,.09) 0%,rgba(125,255,138,.03) 45%,rgba(125,255,138,0) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 62% at 50% 46%,transparent 55%,rgba(0,8,4,.62) 100%)}
+#shake{position:absolute;inset:0}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;will-change:transform}
+.scene *{position:absolute}
+#cap{position:absolute;left:90px;top:1338px;width:900px;height:240px}
+.chunk{position:absolute;left:0;top:0;width:900px;text-align:center;font:900 80px/1.06 Mont;text-transform:uppercase;letter-spacing:-1px;display:none;transform-origin:50% 40%}
+.chunk span{display:inline-block;margin:0 11px;color:#fff;-webkit-text-stroke:18px #040705;paint-order:stroke fill;text-shadow:0 9px 0 rgba(0,0,0,.55)}
+.chunk span.on{color:var(--acc)}
+/* shared */
+.cam{left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+.scene .nb-panel{border-left-color:var(--acc);border-color:rgba(255,122,208,.4);background:linear-gradient(180deg,rgba(20,44,34,.95),rgba(10,26,19,.95))}
+.scene .nb-chip{border-color:rgba(255,122,208,.75);background:rgba(12,30,22,.93)}
+.scene .nb-chip.r{border-color:rgba(255,59,92,.85)}
+.scene .nb-chip.g{border-color:rgba(125,255,138,.85)}
+.chipL{height:96px;padding:0 44px;font:700 46px/90px JB;letter-spacing:4px;color:var(--acc);text-align:center;white-space:nowrap}
+.chipL.r{color:#ff8a9a}.chipL.g{color:var(--gr)}
+.panT{padding:18px 40px 20px 46px;font:800 34px/1.3 Mont;color:var(--paper);white-space:nowrap}
+.panT b{position:static;color:var(--acc);font-weight:900}
+.panT i{position:static;font-style:italic;color:#fff}
+.big{font:900 150px/1 Unb;color:#fff;-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-align:center;white-space:nowrap}
+.big i{position:static;font-style:normal;color:var(--acc)}
+.lbl{font:900 84px/1 Unb;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-align:center;white-space:nowrap}
+.lbl i{position:static;font-style:normal;color:var(--acc)}
+.shd{border-radius:50%;background:radial-gradient(closest-side,rgba(0,8,4,.62),rgba(0,8,4,0));transform-origin:center}
+.stt{border-radius:30px;text-align:center;background:rgba(10,24,18,.92);white-space:nowrap}
+.conf{width:18px;height:28px;border-radius:4px}
+.spark{width:36px;height:36px;background:#ffe14d;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.qm{font:900 120px/1 Unb;color:var(--yl);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
+.ring{border:10px solid #fff;border-radius:50%}
+.slip{width:150px;height:54px;border-radius:10px;background:#f4ecd9;border:5px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.slip::after{content:'';position:absolute;left:16px;top:18px;width:96px;height:10px;border-radius:5px;background:#b9ad92}
+.pwslip{height:70px;padding:0 24px;border-radius:14px;background:#fff3c0;border:6px solid var(--ink);font:800 44px/58px JB;color:var(--ink);white-space:nowrap;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.pwslip b{position:static;color:#d8237e}
+.page{width:236px;height:180px;border-radius:10px;background:#fbf6ea;border:8px solid var(--ink);font:900 60px/164px Unb;color:var(--ink);text-align:center}
+.cell{width:62px;height:72px}
+.cell .mb{fill:#7dff8a}.cell.open .mb{fill:#ff3b5c}
+.try{height:110px;padding:0 30px;border-radius:22px;background:#fffaf0;border:7px solid var(--ink);font:800 54px/96px JB;color:var(--ink);white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.try b{position:static;color:#d8237e}
+.mark{width:96px;height:96px}
+/* A — hook: the calendar */
+.a-chip{left:40px;top:150px}
+.a-t1{left:0;top:280px;width:1080px;font-size:80px}
+.a-t2{left:0;top:385px;width:1080px;font-size:86px;-webkit-text-stroke:14px var(--ink)}
+.a-cal{left:300px;top:590px;width:480px;height:554px}
+.a-pg{left:422px;top:780px}
+.a-m{left:700px;top:880px;width:360px;height:360px}
+.a-shd1{left:290px;top:1110px;width:500px;height:80px}.a-shd2{left:740px;top:1200px;width:300px;height:56px}
+/* B — medium: changing the password */
+.b-cal{left:820px;top:150px;width:200px;height:231px}
+.b-f{left:40px;top:400px;width:900px;height:300px}
+.b-tab{left:40px;top:150px;width:720px;height:460px}
+.b-lap{left:110px;top:760px;width:520px;height:360px}
+.b-m{left:660px;top:820px;width:380px;height:380px}
+.b-shd1{left:120px;top:1080px;width:500px;height:70px}.b-shd2{left:700px;top:1170px;width:300px;height:56px}
+/* C — wide: the leak */
+.c-fold{left:330px;top:300px;width:420px;height:327px}
+.c-hk{left:770px;top:880px;width:260px;height:331px}
+.c-m{left:10px;top:930px;width:300px;height:300px}
+.c-chip{left:40px;top:150px}
+.c-hit{left:520px;top:860px}
+.c-shd{left:770px;top:1180px;width:260px;height:50px}
+/* D — close: the robot tries similar passwords */
+.d-bot{left:0;top:620px;width:440px;height:484px}
+.d-slip{left:20px;top:560px}
+.d-try{left:470px}
+.d-lk{left:690px;top:790px;width:300px;height:375px}
+.d-m{left:360px;top:960px;width:300px;height:300px}
+.d-chip{left:40px;top:150px}
+.d-shd1{left:30px;top:1060px;width:400px;height:70px}.d-shd2{left:680px;top:1130px;width:320px;height:60px}
+/* E — scale: the whole university */
+.e-uni{left:60px;top:400px;width:960px;height:768px}
+.e-chip{left:40px;top:150px}
+.e-src{left:40px;top:262px}
+.e-m{left:800px;top:1000px;width:260px;height:260px}
+/* F — 41 of 100 */
+.f-n{left:0;top:180px;width:1080px;font-size:170px}
+.f-board{left:120px;top:390px;width:840px;height:820px;border-radius:40px;background:rgba(10,26,19,.86);border:6px solid rgba(255,122,208,.4);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.f-sw{left:840px;top:150px;width:200px;height:240px}
+.f-sec{left:770px;top:395px;width:300px;font-size:64px}
+.f-m{left:-30px;top:1030px;width:280px;height:280px}
+/* G — БАЙТ */
+.g-st{left:240px;top:250px;width:600px;height:180px;border:18px solid var(--red);color:var(--red);font:900 120px/144px Unb}
+.g-f{left:90px;top:500px;width:900px;height:300px}
+.g-strike{left:110px;top:640px;width:860px;height:18px;border-radius:9px;background:var(--red);transform-origin:0 50%;border:4px solid var(--ink)}
+.g-cal{left:780px;top:860px;width:240px;height:277px}
+.g-m{left:300px;top:800px;width:420px;height:420px}
+.g-shd{left:330px;top:1180px;width:360px;height:70px}
+.v-fx{left:0;top:0}
+/* H — the standard */
+.h-man{left:140px;top:330px;width:800px;height:550px}
+.h-src{left:40px;top:160px}
+.h-cal{left:70px;top:900px;width:230px;height:265px}
+.h-x{left:150px;top:960px;width:150px;height:150px}
+.h-sir{left:420px;top:930px;width:200px;height:220px}
+.h-ok{left:560px;top:880px;width:110px;height:110px}
+.h-no{left:40px;top:1190px}
+.h-yes{left:440px;top:1190px}
+.h-m{left:720px;top:880px;width:340px;height:340px}
+.h-shd{left:140px;top:840px;width:800px;height:80px}
+/* I — the question */
+.i-lap{left:120px;top:400px;width:740px;height:512px}
+.i-pop{left:250px;top:470px;width:480px;height:250px;border-radius:26px;background:#fffaf0;border:8px solid var(--ink);font:900 44px/1.15 Mont;color:var(--ink);text-align:center;padding-top:44px}
+.i-pop b{position:static;display:block;margin-top:18px;font:800 34px/1 JB;color:#d8237e}
+.i-m{left:20px;top:860px;width:400px;height:400px}
+.i-q{left:860px;top:820px}
+.i-shd{left:150px;top:880px;width:680px;height:80px}.i-shd2{left:60px;top:1220px;width:320px;height:60px}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="far"></div><div id="mid"></div><div id="floor"></div><div id="tiles"></div><div id="motes"></div><div class="blob" id="blob1"></div><div class="blob" id="blob2"></div></div>
+  <div id="shake">
+<div id="A" class="scene"><div class="cam"><div class="shd a-shd1"></div><div class="shd a-shd2"></div><div class="a-chip nb-chip chipL">ЧАСТЬ 2</div><div class="a-t1 lbl">НОВЫЙ ПАРОЛЬ</div><div class="a-t2 big">КАЖДЫЕ <i>3</i> МЕС</div><div class="a-cal"></div><div class="a-m mm"></div></div></div>
+<div id="B" class="scene"><div class="cam"><div class="shd b-shd1"></div><div class="shd b-shd2"></div><div class="b-cal"></div><div class="b-lap"></div><div class="b-f"></div><div class="b-m mm"></div></div></div>
+<div id="C" class="scene"><div class="cam"><div class="shd c-shd"></div><div class="c-fold"></div><div class="c-hk"></div><div class="c-m mm"></div><div class="c-chip nb-chip chipL r">СТАРЫЕ ПАРОЛИ УТЕКЛИ</div></div></div>
+<div id="D" class="scene"><div class="cam"><div class="shd d-shd1"></div><div class="shd d-shd2"></div><div class="d-lk"></div><div class="d-bot"></div><div class="d-slip pwslip">skibiditoilet<b>1</b></div><div class="d-m mm"></div><div class="d-chip nb-chip chipL">ПРОБУЕТ ПОХОЖИЕ</div></div></div>
+<div id="E" class="scene"><div class="cam"><div class="e-uni"></div><div class="e-m mm"></div><div class="e-chip nb-chip chipL">РАЗ В 3 МЕСЯЦА</div><div class="e-src nb-panel panT"><b>Исследование UNC</b> · пересказ FTC, 2016</div></div></div>
+<div id="F" class="scene"><div class="cam"><div class="f-board"></div><div class="f-n big"><i>0</i>%</div><div class="f-sw"></div><div class="f-m mm"></div></div></div>
+<div id="G" class="scene"><div class="cam"><div class="shd g-shd"></div><div class="g-f"></div><div class="g-strike"></div><div class="g-cal"></div><div class="g-m mm"></div><div class="g-st stt">БАЙТ</div><div class="v-fx"></div></div></div>
+<div id="H" class="scene"><div class="cam"><div class="shd h-shd"></div><div class="h-man"></div><div class="h-cal"></div><div class="h-x"></div><div class="h-sir"></div><div class="h-ok"></div><div class="h-no nb-chip chipL r">ПО ГРАФИКУ</div><div class="h-yes nb-chip chipL g">ПОСЛЕ УТЕЧКИ</div><div class="h-m mm"></div>
+  <div class="h-src nb-panel panT"><b>NIST SP 800-63B</b> · стандарт США, 2025</div></div></div>
+<div id="I" class="scene"><div class="cam"><div class="shd i-shd"></div><div class="shd i-shd2"></div><div class="i-lap"></div><div class="i-pop">Смените пароль<b>срок вышел</b></div><div class="i-m mm"></div><div class="i-q qm">?</div></div></div>
+<div id="A2" class="scene"></div>
+  </div>
+  <div id="vig"></div>
+  <div id="cap"></div>
+</div>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="engine.js"></script>
+<script src="mascot.js"></script>
+<script src="props.js"></script>
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+</body></html>
