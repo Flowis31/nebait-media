@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>short</title>
+<style>
+@font-face{font-family:Unb;src:url(fonts/Unb.ttf);font-weight:200 900}
+@font-face{font-family:PF;src:url(fonts/PF.ttf);font-weight:400 900;font-style:normal}
+@font-face{font-family:PF;src:url(fonts/PFi.ttf);font-weight:400 900;font-style:italic}
+@font-face{font-family:JB;src:url(fonts/JB.ttf);font-weight:100 800}
+@font-face{font-family:Mont;src:url(fonts/Mont.ttf);font-weight:100 900}
+:root{--ink:#0a130d;--bg:#121a3a;--acc:#ffc23d;--accd:#e09a10;--paper:#f4ecd9;--red:#ff3b5c;--dim:#c8d2f0;--wm:#ff8a3d;--yl:#ffe14d;--gr:#5aff78}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Mont;color:var(--paper)}
+/* world: home office at night (indigo wall, windows with moon and city, shelves, plant and floor lamp, wooden floor) */
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#0e1430 0%,#1e2a55 55%,#121a3a 100%)}
+#far{position:absolute;left:-700px;top:0;width:3400px;height:1500px;will-change:transform}
+#mid{position:absolute;left:-700px;top:120px;width:3400px;height:1300px;will-change:transform}
+#floor{position:absolute;left:-200px;top:1430px;width:1480px;height:600px;will-change:transform}
+.blob{position:absolute;width:1240px;height:1240px;border-radius:50%;will-change:transform}
+#blob1{left:-500px;top:-120px;background:radial-gradient(closest-side,rgba(255,194,61,.12) 0%,rgba(255,194,61,.04) 45%,rgba(255,194,61,0) 100%)}
+#blob2{left:320px;top:860px;background:radial-gradient(closest-side,rgba(95,140,255,.14) 0%,rgba(95,140,255,.05) 45%,rgba(95,140,255,0) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 62% at 50% 46%,transparent 55%,rgba(4,6,20,.62) 100%)}
+#shake{position:absolute;inset:0}
+#morph *{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;will-change:transform}
+.scene *{position:absolute}
+#cap{position:absolute;left:90px;top:1338px;width:900px;height:240px}
+.chunk{position:absolute;left:0;top:0;width:900px;text-align:center;font:900 80px/1.06 Mont;text-transform:uppercase;letter-spacing:-1px;display:none;transform-origin:50% 40%}
+.chunk span{display:inline-block;margin:0 11px;color:#fff;-webkit-text-stroke:18px #040705;paint-order:stroke fill;text-shadow:0 9px 0 rgba(0,0,0,.55)}
+.chunk span.on{color:var(--acc)}
+.cam{left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+.nb-panel{border-left-color:var(--acc);border-color:rgba(255,194,61,.45);background:linear-gradient(180deg,rgba(30,40,84,.95),rgba(14,20,48,.95))}
+.nb-chip{border-color:rgba(255,194,61,.85);background:rgba(14,20,48,.93)}
+.nb-chip.r{border-color:rgba(255,59,92,.85)}.nb-chip.g{border-color:rgba(90,255,120,.85)}.nb-chip.b{border-color:rgba(95,212,255,.85)}
+.chipL{height:96px;padding:0 44px;font:700 46px/90px JB;letter-spacing:4px;color:var(--acc);text-align:center;white-space:nowrap}
+.chipL.r{color:#ff7a90}.chipL.g{color:#7dff9a}.chipL.b{color:#8fe4ff}
+.big{font:900 150px/1 Unb;color:#fff;-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-align:center;white-space:nowrap}
+.big i{position:static;font-style:normal;color:var(--acc)}
+.lbl{font:900 80px/1 Unb;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-align:center;white-space:nowrap}
+.lbl i{position:static;font-style:normal;color:var(--acc)}
+.shd{border-radius:50%;background:radial-gradient(closest-side,rgba(2,4,16,.6),rgba(2,4,16,0));transform-origin:center}
+.conf{width:18px;height:28px;border-radius:4px}
+.spark{width:36px;height:36px;background:#ffe14d;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ring{border:10px solid #fff;border-radius:50%}
+.qm{font:900 150px/1 Unb;color:var(--acc);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+.stampB{height:180px;border:16px solid var(--red);border-radius:26px;color:var(--red);font:900 130px/150px Unb;text-align:center;background:rgba(14,20,48,.92);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.table{border:9px solid var(--ink);border-radius:16px;background:linear-gradient(180deg,#8a6a4a,#5a3f28)}
+.check{font:900 150px/1 Unb;color:#7dff8a;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+.xmark{font:900 150px/1 Unb;color:#ff3b5c;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+.jaw{height:34px;border:8px solid var(--ink);border-radius:12px;background:linear-gradient(180deg,#ffe08a,#ffb800)}
+.paper{border:6px solid var(--ink);background:#fbf7ec;border-radius:4px}
+.arrowD{width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-top:56px solid #ff3b5c}
+.press{width:30px;height:90px;background:#ff3b5c;border:7px solid var(--ink);border-radius:10px}
+.pebble{border-radius:48% 52% 44% 56%;background:radial-gradient(circle at 35% 30%,#b8bcc6,#5a6070);border:7px solid var(--ink)}
+.inset{border-radius:50%;border:12px solid var(--acc);overflow:hidden;background:#1b2550;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.note{font:900 80px/1 Unb;color:var(--acc);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.stress{width:60px;height:10px;border-radius:5px;background:#ff3b5c;transform-origin:0 50%}
+.sunwin{border:14px solid #070b1a;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#ffb35a,#ffe0a0)}
+.dimmer{left:0;top:0;width:100%;height:100%;background:#05070f}
+.ledglow{border-radius:50%;background:radial-gradient(closest-side,rgba(90,255,120,.75),rgba(90,255,120,0))}
+.peek{border-radius:30px;overflow:hidden}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="far"></div><div id="mid"></div><div id="floor"></div><div class="blob" id="blob1"></div><div class="blob" id="blob2"></div></div>
+  <div id="shake">
+<div id="A" class="scene"><div class="cam"></div></div>
+<div id="B" class="scene"><div class="cam"></div></div>
+<div id="C" class="scene"><div class="cam"></div></div>
+<div id="D" class="scene"><div class="cam"></div></div>
+<div id="E" class="scene"><div class="cam"></div></div>
+<div id="F" class="scene"><div class="cam"></div></div>
+<div id="G" class="scene"><div class="cam"></div></div>
+<div id="H" class="scene"><div class="cam"></div></div>
+<div id="I" class="scene"><div class="cam"></div></div>
+<div id="A2" class="scene"><div class="cam"></div></div>
+  </div>
+  <div id="vig"></div>
+  <div id="cap"></div>
+</div>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="engine.js"></script>
+<script src="mascot.js"></script>
+<script src="props.js"></script>
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+</body></html>

@@ -1956,3 +1956,54 @@ function universitySVG(id, col = '#e9dcc0') {
     <path d="M450 110 L450 20" stroke="${PIK}" stroke-width="8"/>
     <g class="uflag" style="transform-origin:450px 30px"><path d="M454 24 L540 34 L530 58 L454 64 Z" fill="#ff5fb0" stroke="${PIK}" stroke-width="6" stroke-linejoin="round"/></g>`);
 }
+
+// ---------- added 11.12.2026 (ролик 044 «Заклеил камеру ноутбука») ----------
+// camSticker: a round black camera-cover sticker with a face (it talks: monolog), viewBox 0 0 300 300.
+//   Rig: .stEye (sy blink, fill-box), .stPup (x/y), .stMouth (sy 0.15 closed .. 1.2 open, fill-box), .stBrow (y/r), .stGlint (o).
+function camStickerSVG(id, col = '#1d2230') {
+  return psv('0 0 300 300', `<defs>${rg('stk' + id, '#4a5266', col)}${lg('ste' + id, '#3a4154', '#101320')}</defs>
+  <ellipse cx="150" cy="272" rx="110" ry="16" fill="#000" opacity=".28"/>
+  <rect x="22" y="38" width="256" height="224" rx="112" fill="url(#ste${id})" stroke="${PIK}" stroke-width="12"/>
+  <rect x="22" y="24" width="256" height="224" rx="112" fill="url(#stk${id})" stroke="${PIK}" stroke-width="12"/>
+  <path d="M70 70 Q110 40 170 42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".28"/>
+  <path class="stGlint" d="M226 92 L238 82 M232 110 L248 106" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  <g class="stBrow"><path d="M86 92 L128 102 M214 92 L172 102" stroke="#e9eef6" stroke-width="10" stroke-linecap="round"/></g>
+  <g class="stEye" style="transform-box:fill-box;transform-origin:center"><ellipse cx="112" cy="132" rx="26" ry="30" fill="#fff" stroke="${PIK}" stroke-width="7"/><ellipse cx="188" cy="132" rx="26" ry="30" fill="#fff" stroke="${PIK}" stroke-width="7"/>
+    <g class="stPup"><circle cx="116" cy="136" r="12" fill="${PIK}"/><circle cx="192" cy="136" r="12" fill="${PIK}"/><circle cx="111" cy="130" r="4" fill="#fff"/><circle cx="187" cy="130" r="4" fill="#fff"/></g></g>
+  <g class="stMouth" style="transform-box:fill-box;transform-origin:center"><path d="M118 186 Q150 222 182 186 Q150 200 118 186 Z" fill="#ff5f7a" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/></g>
+  <ellipse cx="88" cy="176" rx="14" ry="8" fill="#ff7a90" opacity=".45"/><ellipse cx="212" cy="176" rx="14" ry="8" fill="#ff7a90" opacity=".45"/>`);
+}
+// laptopSide: a laptop seen from the side, viewBox 0 0 700 420. Base 40..660 x 340..392; hinge at (640, 344).
+//   Rig: .lsLid (r around the hinge: 0 = open, lid leans back 10°; -100 = closed flat over the base), .lsBump (the sticker on the lid edge, o)
+function laptopSideSVG(id, col = '#c9d2dc') {
+  return psv('0 0 700 420', `<defs>${lg('lsb' + id, '#e3e8ee', '#8a96a3')}${lg('lsl' + id, '#d6dde5', '#7d8995', false)}</defs>
+  <ellipse cx="350" cy="404" rx="330" ry="16" fill="#000" opacity=".3"/>
+  <g class="lsLid" style="transform-origin:640px 344px">
+    <g transform="rotate(10 640 344)"><rect x="640" y="34" width="30" height="316" rx="12" fill="url(#lsl${id})" stroke="${PIK}" stroke-width="10"/>
+    <path d="M650 60 L650 300" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+    <g class="lsBump"><rect x="618" y="56" width="26" height="34" rx="8" fill="#1d2230" stroke="${PIK}" stroke-width="6"/></g></g>
+  </g>
+  <rect x="40" y="338" width="620" height="52" rx="20" fill="url(#lsb${id})" stroke="${PIK}" stroke-width="10"/>
+  <path d="M70 352 L600 352" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+  <rect x="100" y="326" width="420" height="14" rx="6" fill="#4a5262" stroke="${PIK}" stroke-width="6"/>`);
+}
+// bezelCam: the top bezel of a laptop screen in close-up, viewBox 0 0 900 300. Lens at (450,150), light sensor at (560,150), LED at (370,150).
+//   Rig: .bzLed (o: green light on), .bzLedGlow (o, s), .bzSensor (fill change via o of .bzSensorLit), .bzLens
+function bezelCamSVG(id) {
+  return psv('0 0 900 300', `<defs>${lg('bz' + id, '#2a3040', '#0c0f18')}${rg('bzl' + id, '#5a7cff', '#05060c', '40%', '35%')}${rg('bzg' + id, 'rgba(90,255,120,.9)', 'rgba(90,255,120,0)', '50%', '50%')}</defs>
+  <rect x="10" y="20" width="880" height="260" rx="40" fill="url(#bz${id})" stroke="${PIK}" stroke-width="12"/>
+  <rect x="40" y="230" width="820" height="60" fill="#0a1830" stroke="${PIK}" stroke-width="8"/>
+  <path d="M60 50 L840 50" stroke="#fff" stroke-width="6" opacity=".12" stroke-linecap="round"/>
+  <g class="bzLens"><circle cx="450" cy="140" r="48" fill="#05060c" stroke="#3a4257" stroke-width="10"/><circle cx="450" cy="140" r="30" fill="url(#bzl${id})"/>
+    <circle cx="438" cy="128" r="9" fill="#fff" opacity=".8"/><circle cx="462" cy="152" r="4" fill="#fff" opacity=".5"/></g>
+  <circle class="bzLedGlow" cx="350" cy="140" r="60" fill="url(#bzg${id})" style="transform-origin:350px 140px"/>
+  <circle cx="350" cy="140" r="13" fill="#1a2a1e" stroke="#3a4257" stroke-width="5"/><circle class="bzLed" cx="350" cy="140" r="10" fill="#5aff78"/>
+  <circle cx="560" cy="140" r="16" fill="#1c2236" stroke="#3a4257" stroke-width="5"/><circle class="bzSensorLit" cx="560" cy="140" r="11" fill="#ffd84d"/>`);
+}
+// crackWeb: a spider-web crack over a screen, viewBox 0 0 400 260 (impact point at 200,40). Paths have pathLength=100 (.crk) for draw-on.
+function crackWebSVG(id) {
+  const P = ['M200 40 L130 110 L60 150 L10 230', 'M200 40 L250 120 L330 160 L395 250', 'M200 40 L190 140 L215 255', 'M200 40 L90 60 L20 40', 'M200 40 L300 55 L390 30',
+    'M130 110 L170 130 L250 120', 'M60 150 L110 190 L190 140', 'M330 160 L300 210 L215 200', 'M90 60 L130 110', 'M300 55 L250 120'];
+  return psv('0 0 400 260', P.map(d => `<path class="crk" pathLength="100" d="${d}" fill="none" stroke="#e8f6ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" style="stroke-dasharray:100"/>`).join('')
+    + `<circle cx="200" cy="40" r="10" fill="#e8f6ff"/>`);
+}
