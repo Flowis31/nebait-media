@@ -2007,3 +2007,48 @@ function crackWebSVG(id) {
   return psv('0 0 400 260', P.map(d => `<path class="crk" pathLength="100" d="${d}" fill="none" stroke="#e8f6ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" style="stroke-dasharray:100"/>`).join('')
     + `<circle cx="200" cy="40" r="10" fill="#e8f6ff"/>`);
 }
+
+// ---------- 045: night photo props ----------
+// moon, viewBox 0 0 300 300. Rig: .mnface (o), .mnglow (o / s, origin 150 150)
+function moonSVG(id, face = true) {
+  return psv('0 0 300 300', `<defs>${rg('mn' + id, '#fffbe6', '#e8d99a')}${rg('mng' + id, 'rgba(255,248,210,.55)', 'rgba(255,248,210,0)', '50%', '50%')}</defs>
+    <circle class="mnglow" cx="150" cy="150" r="150" fill="url(#mng${id})" style="transform-origin:150px 150px"/>
+    <circle cx="150" cy="150" r="92" fill="url(#mn${id})" stroke="${PIK}" stroke-width="10"/>
+    <circle cx="112" cy="112" r="16" fill="#d9c983" opacity=".8"/><circle cx="190" cy="196" r="22" fill="#d9c983" opacity=".7"/><circle cx="196" cy="110" r="9" fill="#d9c983" opacity=".8"/>
+    <path d="M86 128 Q96 92 130 78" stroke="#fff" stroke-width="9" fill="none" opacity=".6" stroke-linecap="round"/>
+    ${face ? `<g class="mnface"><path d="M118 156 q12 -10 24 0" stroke="${PIK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M162 156 q12 -10 24 0" stroke="${PIK}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M134 186 Q150 196 168 186" stroke="${PIK}" stroke-width="7" fill="none" stroke-linecap="round"/></g>` : ''}`);
+}
+// pigeon, viewBox 0 0 300 260, faces left. Rig: .pgwing (flap, origin 170 120), .pghead (peck/tilt, origin 110 110), .pgeye (sy blink, origin 82 78)
+function pigeonSVG(id, col = '#8f9bb3') {
+  return psv('0 0 300 260', `<defs>${lg('pgb' + id, '#c3cbe0', col)}${lg('pgn' + id, '#7de0c0', '#8a6ad8', false)}</defs>
+    <path d="M150 210 L140 246 M190 210 L196 246" stroke="#ff8a5a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M128 246 L152 246 M184 246 L208 246" stroke="#ff8a5a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M230 150 L296 176 L290 196 L236 186 Z" fill="#5f6a84" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/>
+    <ellipse cx="172" cy="162" rx="86" ry="56" fill="url(#pgb${id})" stroke="${PIK}" stroke-width="10"/>
+    <path d="M110 130 Q120 166 160 176" stroke="url(#pgn${id})" stroke-width="22" fill="none" stroke-linecap="round" opacity=".85"/>
+    <g class="pgwing" style="transform-origin:170px 130px"><path d="M146 130 Q210 110 254 160 Q220 190 168 176 Q148 160 146 130 Z" fill="#a9b2c8" stroke="${PIK}" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M180 150 L222 160 M176 164 L212 172" stroke="#5f6a84" stroke-width="6" stroke-linecap="round"/></g>
+    <g class="pghead" style="transform-origin:110px 120px"><circle cx="92" cy="86" r="40" fill="url(#pgb${id})" stroke="${PIK}" stroke-width="10"/>
+      <path d="M54 88 L28 98 L54 102 Z" fill="#ffb84d" stroke="${PIK}" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="84" r="5" fill="#fff"/>
+      <g class="pgeye" style="transform-origin:82px 78px"><circle cx="82" cy="78" r="12" fill="#ff9a3d" stroke="${PIK}" stroke-width="5"/><circle cx="80" cy="78" r="5" fill="${PIK}"/></g></g>`);
+}
+// stone pedestal for a "monument", viewBox 0 0 400 300. Rig: .pdplate (text plate, o)
+function pedestalSVG(id, label = 'ЗАМРИ') {
+  return psv('0 0 400 300', `<defs>${lg('pd' + id, '#b9b2a6', '#6f685f')}${lg('pdt' + id, '#d8d2c6', '#9b948a')}</defs>
+    <rect x="20" y="256" width="360" height="40" rx="8" fill="url(#pdt${id})" stroke="${PIK}" stroke-width="9"/>
+    <rect x="50" y="40" width="300" height="220" rx="6" fill="url(#pd${id})" stroke="${PIK}" stroke-width="10"/>
+    <rect x="30" y="10" width="340" height="40" rx="8" fill="url(#pdt${id})" stroke="${PIK}" stroke-width="9"/>
+    <path d="M70 70 L70 240" stroke="#fff" stroke-width="8" opacity=".25" stroke-linecap="round"/><path d="M300 120 l18 24 M290 190 l26 10" stroke="#4f4943" stroke-width="5" stroke-linecap="round"/>
+    <g class="pdplate"><rect x="110" y="110" width="180" height="76" rx="8" fill="#c9a24a" stroke="${PIK}" stroke-width="7"/>
+      <text x="200" y="162" text-anchor="middle" font-family="Unb" font-weight="900" font-size="34" fill="#3a2a10">${label}</text></g>`);
+}
+// street lamp, viewBox 0 0 200 700. Rig: .slglow (o, origin 100 120)
+function streetLampSVG(id) {
+  return psv('0 0 200 700', `<defs>${rg('sl' + id, 'rgba(255,214,140,.7)', 'rgba(255,214,140,0)', '50%', '50%')}${lg('slp' + id, '#4a4f66', '#22263a', false)}</defs>
+    <ellipse class="slglow" cx="100" cy="120" rx="190" ry="190" fill="url(#sl${id})" style="transform-origin:100px 120px"/>
+    <rect x="88" y="150" width="24" height="530" rx="8" fill="url(#slp${id})" stroke="${PIK}" stroke-width="8"/>
+    <rect x="60" y="660" width="80" height="30" rx="8" fill="#2f344a" stroke="${PIK}" stroke-width="8"/>
+    <path d="M60 80 L140 80 L126 150 L74 150 Z" fill="#ffe3a0" stroke="${PIK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M50 80 L150 80 L100 44 Z" fill="#2f344a" stroke="${PIK}" stroke-width="9" stroke-linejoin="round"/>`);
+}
